@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiệm Làm Đẹp Cô 3 | Atlas Huyệt Đạo & Cột Sống 3D</title>
+<meta name="description" content="Thư viện học tập tương tác về huyệt vị, đường kinh và cột sống cho Tiệm Làm Đẹp Cô 3.">
+<style>
+:root{--ink:#34251d;--muted:#806c5b;--paper:#fbf6ed;--cream:#f2e6d5;--rust:#a95732;--gold:#c18b4d;--line:#e5d5c2;--sage:#687d67}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:18px clamp(16px,4vw,54px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);background:#fffaf2}
+.brand{font-weight:800;letter-spacing:.12em;color:var(--rust)}.brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);font-weight:600}
+a{color:inherit}.phone{font-size:13px;color:var(--rust);font-weight:700}
+.hero{padding:42px clamp(16px,5vw,70px) 30px;background:linear-gradient(120deg,#f3e4d0,#fbf6ed 65%);border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);font-weight:800}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(32px,5vw,58px);line-height:1.05;margin:10px 0 14px;max-width:850px}
+.hero p{max-width:720px;color:#695647;margin:0}
+.wrap{max-width:1440px;margin:auto;padding:24px clamp(12px,3vw,38px) 60px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+button,select,input{font:inherit}button,.chip,select,input{border:1px solid var(--line);background:#fffaf3;color:var(--ink);border-radius:12px;padding:10px 13px}
+button{cursor:pointer;font-weight:650}button.active{background:var(--rust);color:white;border-color:var(--rust)}button:hover{border-color:var(--gold)}
+input{min-width:220px;flex:1}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:16px}
+.panel{background:#fffdf8;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 28px #55351a0b}
+.panelhead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.panelhead h2{font:500 22px Georgia,serif;margin:0}.sub{font-size:12px;color:var(--muted)}
+#scene{height:650px;position:relative;background:radial-gradient(ellipse at 50% 40%,#fff9ef,#e8d6c1)}
+#scene model-viewer{display:block;width:100%;height:100%;--poster-color:transparent;background:transparent}
+.modeltools{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line);background:#fffaf3}
+.modeltools button{font-size:13px}
+.modelcredit{padding:8px 14px;color:var(--muted);font-size:11px;background:#fffaf3}
+.scenehint{position:absolute;bottom:12px;left:14px;background:#fffaf0dc;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:11px;color:var(--muted);pointer-events:none}
+#scene .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
+.info{padding:18px}.tag{display:inline-block;background:#f3e8d9;color:var(--rust);font-size:11px;font-weight:800;padding:4px 8px;border-radius:20px;letter-spacing:.06em}
+.info h2{font:500 30px Georgia,serif;margin:9px 0 4px}.code{color:var(--rust);font-weight:800;font-size:14px}
+.info p{color:#665447}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.detail{background:#faf4ea;border-radius:12px;padding:11px}.detail b{display:block;font-size:10px;letter-spacing:.12em;color:var(--rust);margin-bottom:4px}.detail span{font-size:13px}
+.warning{margin-top:14px;padding:12px;border-left:3px solid #bd8141;background:#fbf1e2;color:#6f5034;font-size:12px}
+.listpanel{margin-top:16px}.points{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px}
+.pointbtn{text-align:left;background:#fffaf3;padding:10px;border-radius:12px;border:1px solid var(--line)}.pointbtn strong{display:block;color:var(--rust)}.pointbtn small{color:var(--muted)}
+.sections{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.article{padding:18px}.article h3{font:500 23px Georgia,serif;margin:0 0 8px}.article p,.article li{font-size:13px;color:#69594c}
+.spine{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:12px 0}.vertebra{width:38px;height:45px;background:linear-gradient(#d7ae7b,#b67c4d);border:1px solid #9b623e;border-radius:9px 9px 12px 12px;color:white;font-size:10px;display:grid;place-items:center}
+.spinekey{display:flex;gap:7px;flex-wrap:wrap}.key{font-size:11px;padding:5px 8px;border-radius:8px;background:#f5eadb}
+footer{text-align:center;padding:26px;color:var(--muted);border-top:1px solid var(--line);font-size:12px}
+@media(max-width:850px){.layout,.sections{grid-template-columns:1fr}#scene{height:480px}.points{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.phone{display:none}#scene{height:420px}.detailgrid{grid-template-columns:1fr}.points{grid-template-columns:1fr 1fr}}
+</style>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js" integrity="sha384-wjsPzEO+lXOf7d9csIDfAQpPt2OKuUU3m0K9qsdKIuzX4N8czSF6hdh23eAbZa3p" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><div class="brand">TIỆM LÀM ĐẸP CÔ 3 <small>DƯỠNG SINH · SPA · NAIL</small></div><div class="phone"><a href="tel:0949046519">HOTLINE 0949 046 519 · GỌI ĐẶT LỊCH</a></div></header>
+<section class="hero"><div class="eyebrow">TIỆM LÀM ĐẸP CÔ 3 · THƯ VIỆN ĐÀO TẠO 2027</div><h1>Bản Đồ Huyệt Đạo<br>& Cột Sống 3D</h1><p><b>Tiệm Làm Đẹp Cô 3</b> trân trọng giới thiệu thư viện học tập tương tác dành cho đội ngũ kỹ thuật viên. Hotline tư vấn và đặt lịch: <a href="tel:0949046519"><b>0949 046 519</b></a>. Khám phá các mốc giải phẫu, vị trí huyệt thường gặp trong tài liệu học tập và cấu trúc cột sống qua mô hình tương tác. Xoay mô hình, chọn vùng cơ thể hoặc tìm nhanh theo tên huyệt.</p></section>
+<main class="wrap">
+<div class="toolbar">
+<button id="front" class="active">Mặt trước</button><button id="back">Mặt sau</button><button id="side">Mặt bên</button>
+<button id="all" class="active">Tất cả huyệt</button><button id="meridian">Đường kinh (minh họa)</button>
+<select id="region"><option value="all">Toàn thân</option><option value="head">Đầu – mặt</option><option value="neck">Cổ – vai</option><option value="torso">Ngực – bụng – lưng</option><option value="arm">Tay – bàn tay</option><option value="leg">Chân – bàn chân</option></select>
+<input id="search" placeholder="Tìm tên huyệt, mã huyệt hoặc vùng cơ thể…">
+</div>
+<div class="layout">
+<section class="panel"><div class="panelhead"><div><h2>Bản đồ cơ thể 3D</h2><div class="sub">Kéo để xoay · Cuộn/chụm để phóng to · Chạm điểm để xem</div></div><span class="tag">TƯƠNG TÁC</span></div>
+<div class="modeltools">
+<button class="active" id="muscleModel">Mô hình hệ cơ</button>
+<button id="skeletonModel">Mô hình bộ xương</button>
+<button id="skinModel">Mô hình cơ thể tổng quan</button>
+<button id="resetModel">Đặt lại góc nhìn</button>
+</div>
+<div id="scene" aria-label="Mô hình giải phẫu người 3D tương tác">
+<model-viewer id="humanModel"
+src="https://mint.gg/free-3d-models/download/human-muscle-figure.glb"
+alt="Mô hình giải phẫu hệ cơ người toàn thân"
+camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1800" rotation-per-second="18deg"
+interaction-prompt="auto" shadow-intensity="0.8" exposure="1.05"
+camera-orbit="0deg 75deg 2.7m" min-camera-orbit="auto 10deg auto" max-camera-orbit="auto 170deg auto"
+field-of-view="30deg" loading="eager">
+<div slot="progress-bar" style="position:absolute;left:10%;right:10%;bottom:18px;height:5px;background:#e5d5c2;border-radius:9px;overflow:hidden"><div style="height:100%;background:#a95732;width:0" class="bar"></div></div>
+<div slot="poster" class="load">Chạm để tải mô hình giải phẫu 3D…</div>
+</model-viewer>
+<div class="scenehint">Kéo để xoay · Chụm hai ngón để phóng to · Dùng nút để đổi mô hình</div>
+</div>
+<div class="modelcredit">Mô hình 3D học tập từ thư viện CC0 · Chọn huyệt trong danh sách bên dưới để xem vị trí và mốc giải phẫu.</div></section>
+<section class="panel"><div class="panelhead"><div><h2>Thông tin huyệt vị</h2><div class="sub">Chọn một điểm trên mô hình hoặc danh sách</div></div></div>
+<div class="info" id="info"><span class="tag">HƯỚNG DẪN TRA CỨU</span><h2>Chọn một huyệt</h2><p>Thông tin hiển thị gồm tên huyệt tiếng Việt, mã huyệt quốc tế, vùng cơ thể và mốc giải phẫu định vị khái quát. Vị trí thực tế có thể khác nhau theo cấu trúc cơ thể từng người.</p><div class="warning">Không tự ấn sâu hoặc day mạnh theo bản đồ. Tránh tác động lên vùng trước cổ, mạch máu, vùng tổn thương, viêm, bầm tím hoặc vùng có khối bất thường.</div></div>
+</section>
+</div>
+<section class="panel listpanel"><div class="panelhead"><div><h2>Thư viện huyệt thường gặp</h2><div class="sub" id="count">Đang hiển thị các huyệt mẫu</div></div><span class="tag">TRA CỨU NHANH</span></div><div class="points" id="points"></div></section>
+<div class="sections">
+<section class="panel article"><h3>Nhận diện cột sống</h3><p>Cột sống gồm các vùng cổ, ngực, thắt lưng, xương cùng và xương cụt. Các ký hiệu C, T, L, S là ký hiệu giải phẫu quốc tế: C là cổ, T là ngực, L là thắt lưng, S là xương cùng.</p><div class="spine" aria-label="Các vùng cột sống"><span class="vertebra">C1–C7</span><span class="vertebra">T1–T12</span><span class="vertebra">L1–L5</span><span class="vertebra">S1–S5</span><span class="vertebra">Cụt</span></div><div class="spinekey"><span class="key">C: 7 đốt sống cổ</span><span class="key">T: 12 đốt sống ngực</span><span class="key">L: 5 đốt sống thắt lưng</span><span class="key">S: 5 đốt hợp thành xương cùng</span></div><p><b>Lưu ý:</b> Không dùng đường giữa cột sống làm vị trí để ấn lực mạnh. Tránh ấn trực tiếp lên mỏm gai, vùng đau cấp tính hoặc nghi ngờ chấn thương.</p></section>
+<section class="panel article"><h3>Đọc bản đồ huyệt an toàn</h3><ul><li>Huyệt vị trong y học cổ truyền là hệ thống định vị riêng; không đồng nhất với dây thần kinh, mạch máu hay một cơ quan giải phẫu.</li><li>Khoảng cách “thốn” là đơn vị tỷ lệ theo cơ thể, không phải số centimet cố định.</li><li>Bản đồ này chỉ cung cấp mốc học tập khái quát, không hướng dẫn châm cứu, bấm huyệt điều trị hay xử trí bệnh.</li><li>Với thai kỳ, bệnh nền, dùng thuốc chống đông, rối loạn cảm giác hoặc chấn thương, cần được chuyên gia y tế đánh giá trước khi thực hiện bất kỳ thao tác nào.</li></ul><div class="warning">Tài liệu đào tạo nội bộ. Không thay thế giáo trình chuẩn, thăm khám hoặc tư vấn của bác sĩ/chuyên gia y tế được cấp phép.</div></section>
+</div>
+</main>
+<footer><b style="font-size:17px;color:var(--rust)">TIỆM LÀM ĐẸP CÔ 3</b><br>DƯỠNG SINH · SPA · NAIL<br><b>HOTLINE: <a href="tel:0949046519">0949 046 519</a></b><br>Địa chỉ: 29 Nguyễn Tương, phường Phú Thuỷ, tỉnh Lâm Đồng<br><br>Thư viện đào tạo nội bộ · 2027<br>Trang học tập minh họa. Vị trí huyệt cần được đối chiếu với giáo trình chuyên môn đáng tin cậy.</footer>
+<script>
+const data=[
+['Bách hội','GV20','head','Đỉnh đầu, gần đường giữa; tại vùng giao ước lượng giữa hai đỉnh tai và đường giữa đầu.','Mốc vùng da đầu và đường giữa sọ.','Không ấn mạnh; tránh khi đau đầu dữ dội chưa rõ nguyên nhân.','front',0,2.62,0],
+['Ấn đường','EX-HN3','head','Giữa hai đầu trong lông mày.','Mốc vùng trán giữa, phía trên gốc mũi.','Tránh ép nhãn cầu hoặc vùng mắt.','front',0,2.15,.18],
+['Thái dương','EX-HN5','head','Vùng hõm thái dương, phía sau điểm giữa đuôi mắt và đuôi lông mày.','Mốc vùng thái dương.','Không day ấn sâu hoặc mạnh.','side',.82,2.16,0],
+['Phong trì','GB20','neck','Hai hõm dưới xương chẩm, giữa cơ thang và cơ ức-đòn-chũm.','Mốc nền sọ và bờ cơ vùng gáy.','Tránh ấn sâu vùng cổ.','back',.34,2.04,-.28],
+['Đại chùy','GV14','neck','Đường giữa lưng, dưới mỏm gai đốt sống cổ C7.','Mốc C7 và T1.','Không ấn trực tiếp mạnh lên mỏm gai.','back',0,1.75,-.31],
+['Kiên tỉnh','GB21','neck','Vùng cơ thang, khoảng giữa đường nối mỏm gai C7 và mỏm cùng vai.','Mốc cơ thang và vai.','Tránh tác động mạnh, đặc biệt trong thai kỳ.','back',.72,1.62,-.25],
+['Đản trung','CV17','torso','Đường giữa ngực, ngang mức khoang liên sườn thứ tư.','Mốc xương ức và các khoang liên sườn.','Đau ngực cần được đánh giá y tế.','front',0,1.18,.34],
+['Trung quản','CV12','torso','Đường giữa bụng trên, khoảng giữa rốn và mũi ức.','Mốc đường trắng bụng và rốn.','Tránh ấn khi đau bụng chưa rõ nguyên nhân.','front',0,.55,.34],
+['Khí hải','CV6','torso','Đường giữa bụng dưới, khoảng 1,5 thốn dưới rốn theo quy ước tỷ lệ cơ thể.','Mốc rốn và đường giữa bụng.','Không quy đổi thốn thành centimet cố định.','front',0,.18,.34],
+['Thiên khu','ST25','torso','Hai bên rốn, khoảng 2 thốn ngang theo quy ước tỷ lệ cơ thể.','Mốc rốn và cơ thẳng bụng.','Tránh tác động khi đau bụng hoặc sau phẫu thuật.','front',.25,.42,.33],
+['Thận du','BL23','torso','Vùng thắt lưng, ngang mức khe giữa mỏm gai L2, cách đường giữa khoảng 1,5 thốn.','Mốc vùng L2 và khối cơ cạnh sống.','Không ấn vào cột sống hoặc vùng thận.','back',.3,.28,-.34],
+['Đại trường du','BL25','torso','Vùng thắt lưng, ngang mức khe giữa mỏm gai L4, cách đường giữa khoảng 1,5 thốn.','Mốc mào chậu thường hỗ trợ ước lượng vùng L4.','Tránh ấn sâu khi đau lưng cấp.','back',.3,-.02,-.34],
+['Hoàn khiêu','GB30','leg','Vùng mông, khoảng một phần ba ngoài của đường nối mấu chuyển lớn và khe xương cùng.','Mốc mấu chuyển lớn và vùng mông sâu.','Không tự ấn sâu vùng gần thần kinh tọa.','back',.48,-.48,-.3],
+['Túc tam lý','ST36','leg','Mặt trước-ngoài cẳng chân, dưới mắt gối khoảng 3 thốn, ngoài mào chày.','Mốc xương bánh chè, lồi củ chày và mào chày.','Tránh vùng sưng nóng, đau bất thường.','front',.27,-1.0,.22],
+['Tam âm giao','SP6','leg','Mặt trong cẳng chân, trên đỉnh mắt cá trong khoảng 3 thốn, sát bờ sau xương chày.','Mốc mắt cá trong và bờ sau xương chày.','Không tự day ấn trong thai kỳ.','front',.22,-1.72,.15],
+['Dũng tuyền','KI1','leg','Lòng bàn chân, vùng lõm xuất hiện khi co các ngón chân.','Mốc gan bàn chân.','Tránh vùng nứt loét, nhiễm trùng hoặc giảm cảm giác.','front',.18,-2.35,.22],
+['Hợp cốc','LI4','arm','Mu bàn tay, vùng cơ giữa xương bàn tay I và II.','Mốc kẽ ngón cái – ngón trỏ và xương bàn tay.','Không day ấn trong thai kỳ nếu không có chỉ định chuyên môn.','front',.93,.05,.2],
+['Nội quan','PC6','arm','Mặt trước cẳng tay, trên nếp gấp cổ tay khoảng 2 thốn, giữa hai gân cơ.','Mốc nếp gấp cổ tay và gân vùng cẳng tay.','Tránh vùng viêm, chấn thương hoặc tê yếu chưa rõ nguyên nhân.','front',.72,.63,.2],
+['Ngoại quan','SJ5','arm','Mặt sau cẳng tay, trên nếp gấp cổ tay khoảng 2 thốn.','Mốc nếp gấp cổ tay phía mu và hai xương cẳng tay.','Không ấn mạnh vùng đau hoặc sưng.','back',.8,.64,-.08],
+['Thái xung','LR3','leg','Mu bàn chân, hõm giữa xương bàn chân I và II.','Mốc khe giữa xương bàn chân I–II.','Tránh vùng sưng đau hoặc vết thương.','front',.17,-2.28,.23]
+];
+const model=document.getElementById('humanModel');
+const modelSources={
+ muscle:'https://mint.gg/free-3d-models/download/human-muscle-figure.glb',
+ skeleton:'https://cdn.mint.gg/owned-artifacts/5f93e0aa1871a3a54d0e8c62a1f1bdfd3f3808317c204be32c5bde3582d9d3de',
+ skin:'https://mint.gg/free-3d-models/download/human-anatomy-model.glb'
+};
+const modelButtons={muscle:'muscleModel',skeleton:'skeletonModel',skin:'skinModel'};
+function setModel(kind){
+ model.src=modelSources[kind];
+ model.alt=kind==='muscle'?'Mô hình giải phẫu hệ cơ người':kind==='skeleton'?'Mô hình bộ xương người':'Mô hình giải phẫu cơ thể người tổng quan';
+ Object.entries(modelButtons).forEach(([k,id])=>document.getElementById(id).classList.toggle('active',k===kind));
+}
+document.getElementById('muscleModel').onclick=()=>setModel('muscle');
+document.getElementById('skeletonModel').onclick=()=>setModel('skeleton');
+document.getElementById('skinModel').onclick=()=>setModel('skin');
+document.getElementById('resetModel').onclick=()=>{model.cameraOrbit='0deg 75deg 2.7m';model.fieldOfView='30deg';model.autoRotate=true};
+model.addEventListener('load',()=>{model.autoRotate=true});
+model.addEventListener('error',()=>{document.querySelector('.modelcredit').innerHTML='Không tải được mô hình từ máy chủ 3D. Hãy thử đổi mô hình hoặc mở bằng Safari và kiểm tra kết nối mạng.'});
+let selected=0;
+function select(i){
+ selected=i;const d=data[i];
+ document.getElementById('info').innerHTML=`<span class="tag">${d[2]==='head'?'ĐẦU – MẶT':d[2]==='neck'?'CỔ – VAI':d[2]==='torso'?'THÂN MÌNH':d[2]==='arm'?'TAY – BÀN TAY':'CHÂN – BÀN CHÂN'}</span><h2>${d[0]}</h2><div class="code">${d[1]}</div><p><b>Vị trí khái quát</b><br>${d[3]}</p><div class="detailgrid"><div class="detail"><b>MỐC GIẢI PHẪU</b><span>${d[4]}</span></div><div class="detail"><b>LƯU Ý AN TOÀN</b><span>${d[5]}</span></div></div><div class="warning">Thông tin mang tính học tập và định vị khái quát. Không phải hướng dẫn bấm huyệt/châm cứu hoặc điều trị.</div>`;
+ renderList();
+}
+function filtered(){
+ let q=document.getElementById('search').value.toLowerCase(),r=document.getElementById('region').value;
+ return data.map((d,i)=>({d,i})).filter(({d})=>(r==='all'||d[2]===r)&&d.slice(0,5).join(' ').toLowerCase().includes(q));
+}
+function renderList(){
+ let arr=filtered();
+ document.getElementById('count').textContent=`${arr.length} huyệt phù hợp · ${data.length} huyệt mẫu trong thư viện`;
+ document.getElementById('points').innerHTML=arr.map(({d,i})=>`<button class="pointbtn ${i===selected?'active':''}" data-i="${i}"><strong>${d[0]} · ${d[1]}</strong><small>${d[2]==='head'?'Đầu – mặt':d[2]==='neck'?'Cổ – vai':d[2]==='torso'?'Thân mình':d[2]==='arm'?'Tay':'Chân'}</small></button>`).join('');
+ document.querySelectorAll('.pointbtn').forEach(b=>b.addEventListener('click',()=>select(+b.dataset.i)));
+}
+function setView(v){
+ model.autoRotate=false;
+ model.cameraOrbit=v==='front'?'0deg 75deg 2.7m':v==='back'?'180deg 75deg 2.7m':'90deg 75deg 2.7m';
+ ['front','back','side'].forEach(x=>document.getElementById(x).classList.toggle('active',x===v));
+}
+document.getElementById('front').onclick=()=>setView('front');
+document.getElementById('back').onclick=()=>setView('back');
+document.getElementById('side').onclick=()=>setView('side');
+document.getElementById('region').onchange=renderList;
+document.getElementById('search').oninput=renderList;
+document.getElementById('all').onclick=()=>{document.getElementById('all').classList.add('active');document.getElementById('meridian').classList.remove('active')};
+document.getElementById('meridian').onclick=()=>{document.getElementById('meridian').classList.toggle('active');document.getElementById('all').classList.toggle('active')};
+renderList();
+</script>
+</body></html>
